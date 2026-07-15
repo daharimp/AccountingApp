@@ -5,6 +5,8 @@ import com.pluralsight.model.Transaction;
 
 import java.sql.SQLOutput;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class TransactionInput {
@@ -20,8 +22,11 @@ public class TransactionInput {
         System.out.println("\n===== ADD DEPOSIT =====");
 
         try {
-            String date = dateInput("deposit");
-            String time = timeInput("deposit");
+//            String date = dateInput("deposit");
+//            String time = timeInput("deposit");
+            String date= LocalDate.now().toString();
+            String time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+            System.out.println("Transaction Date >>>> "+date+" "+time);
             String description = descriptionInput();
             String vendor = vendorInput();
             double amount = amountInput("deposit");
@@ -45,8 +50,11 @@ public class TransactionInput {
         System.out.println("\n===== ADD PAYMENT =====");
 
         try {
-            String date = dateInput("payment");
-            String time = timeInput("payment");
+//            String date = dateInput("payment");
+//            String time = timeInput("payment");
+            String date= LocalDate.now().toString();
+            String time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+            System.out.println("Transaction Date >>>> "+date+" "+time);
             String description = descriptionInput();
             String vendor = vendorInput();
             double amount = amountInput("payment");

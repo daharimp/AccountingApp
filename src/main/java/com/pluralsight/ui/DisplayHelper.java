@@ -22,7 +22,7 @@ public class DisplayHelper {
             } else {
                 amountToShow = tx.getAmount();
             }
-            System.out.printf("%-12s | %-10s | %-20s | %-15s | $%10.2f\n",
+            System.out.printf("%-12s | %-10s | %-30s | %-20s | $%10.2f%n",
                     tx.getDate(),
                     tx.getTime(),
                     tx.getDescription(),
@@ -35,7 +35,7 @@ public class DisplayHelper {
         System.out.println("\n===== " + title + " =====");
     }
     public static void printTableHeader() {
-        System.out.printf("%-12s | %-10s | %-20s | %-15s | %10s\n",
+        System.out.printf("%-12s | %-10s | %-30s | %-20s | %10s\n",
                 "Date", "Time", "Description", "Vendor", "Amount");
         printDivider();
     }
@@ -60,10 +60,10 @@ public class DisplayHelper {
     public static void printSummary(double income, double expenses) {
         double net = income - expenses;
 
-        System.out.printf("Total Income: $%10.2f\n", income);
-        System.out.printf("Total Expenses: $%10.2f\n", expenses);
-        System.out.printf("----------");
-        System.out.printf("Net Income: $%10.2f\n", net);
+        System.out.printf("Total Income:    $%10.2f%n", income);
+        System.out.printf("Total Expenses:  $%10.2f%n", expenses);
+        System.out.println("----------");
+        System.out.printf("Net Income:      $%10.2f%n", net);
     }
     /**
      * Method to print a single total line.
