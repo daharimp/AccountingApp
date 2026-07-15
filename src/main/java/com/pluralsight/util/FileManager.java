@@ -4,6 +4,7 @@ import com.pluralsight.model.Transaction;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 
 // ==== File I/O Methods ====
@@ -43,6 +44,10 @@ public class FileManager {
             }
 
             System.out.println("Loaded " + transactions.size() + " transactions from file.");
+            transactions.sort(
+                    Comparator.comparing(Transaction::getDate)
+                            .thenComparing(Transaction::getTime)
+            );
 
         } catch (FileNotFoundException e) {
             System.out.println("File not found: " + fileName);
